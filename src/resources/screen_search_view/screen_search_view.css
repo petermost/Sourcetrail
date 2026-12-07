@@ -14,7 +14,7 @@
 	background: <color:screen_search/box/background>;
 	border: none;
 	color: <color:screen_search/box/text>;
-	font-family: <setting:font_name>;
+	font-family: "<setting:font_name>";
 	font-size: <setting:font_size>px;
 	margin: 4px 0;
 	max-width: <setting:font_size*20>px;
