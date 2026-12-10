@@ -18,47 +18,29 @@ public:
 	};
 
 	~JavaEnvironment();
-	bool callStaticVoidMethod(std::string className, std::string methodName);
-	bool callStaticVoidMethod(
-		std::string className,
-		std::string methodName,
-		const std::string& arg1,
-		const std::string& arg2,
-		const std::string& arg3);
-	bool callStaticVoidMethod(
-		std::string className,
-		std::string methodName,
-		int arg1,
-		std::string arg2,
-		std::string arg3,
-		std::string arg4,
-		std::string arg5,
-		int arg6);
-	bool callStaticStringMethod(
-		std::string className, std::string methodName, std::string& ret, const std::string& arg1);
-	bool callStaticStringMethod(
-		std::string className,
-		std::string methodName,
-		std::string& ret,
-		const std::string& arg1,
-		const std::string& arg2);
+	bool callStaticVoidMethod(const std::string &className, const std::string &methodName);
+	bool callStaticVoidMethod(const std::string &className, const std::string &methodName,
+		const std::string& arg1, const std::string& arg2, const std::string& arg3);
+	bool callStaticVoidMethod(const std::string &className, const std::string &methodName,
+		int arg1, std::string arg2, std::string arg3, std::string arg4, std::string arg5, int arg6);
+
+	bool callStaticStringMethod(const std::string &className, const std::string &methodName,
+		std::string& ret, const std::string& arg1);
+	bool callStaticStringMethod(const std::string &className, const std::string &methodName,
+		std::string& ret, const std::string& arg1, const std::string& arg2);
 
 	std::string toStdString(jstring s);
-	jstring toJString(std::string s);
+	jstring toJString(const std::string &s);
 
-	void registerNativeMethods(std::string className, std::vector<NativeMethod> methods);
+	void registerNativeMethods(const std::string &className, const std::vector<NativeMethod> &methods);
 
 private:
 	friend class JavaEnvironmentFactory;
 
 	JavaEnvironment(JavaVM* jvm, JNIEnv* env);
 	jclass getJavaClass(const std::string& className);
-	jmethodID getJavaStaticMethod(
-		const std::string& className,
-		const std::string& methodName,
-		const std::string& methodSignature);
-	jmethodID getJavaStaticMethod(
-		jclass javaClass, const std::string& methodName, const std::string& methodSignature);
+	jmethodID getJavaStaticMethod(const std::string& className, const std::string& methodName, const std::string& methodSignature);
+	jmethodID getJavaStaticMethod(jclass javaClass, const std::string& methodName, const std::string& methodSignature);
 
 	JavaVM* m_jvm;
 	JNIEnv* m_env;

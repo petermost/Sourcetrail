@@ -51,34 +51,26 @@ void JavaEnvironmentFactory::createInstance(const std::string &classPath, std::s
 			return;
 		}
 	}
+	s_classPath = classPath;
 
-	std::function<jint(JavaVM**, void**, void*)> createInstanceFunction;
 	const FilePath javaPath = ApplicationSettings::getInstance()->getJavaPath();
-
 	if (javaPath.empty())
 	{
 		*errorString = "No Java Path provided in preferences.";
 		return;
 	}
 
-	createInstanceFunction = loadFunctionFromLibrary<jint, JavaVM**, void**, void*>(
-		&s_jvmLibrary, javaPath, "JNI_CreateJavaVM", errorString);
-
+	std::function createInstanceFunction = loadFunctionFromLibrary<jint, JavaVM**, void**, void*>(&s_jvmLibrary, javaPath, "JNI_CreateJavaVM", errorString);
 	if (!createInstanceFunction && !errorString->empty())
 	{
 		return;
 	}
 
-	s_classPath = classPath;
+	std::vector<JavaVMOption> jvmOptions;
 
-	JavaVM* jvm = nullptr;	  // Pointer to the JVM (Java Virtual Machine)
-	JNIEnv* env = nullptr;	  // Pointer to native interface
-
-	JavaVMInitArgs vm_args;									  // Initialization arguments
-	std::vector<JavaVMOption> options;						  // JVM invocation options
-	std::string classPathOption = "-Djava.class.path=" + classPath;
-	options.push_back({ .optionString = const_cast<char*>(classPathOption.c_str()) });
-	options.push_back({ .optionString = const_cast<char*>("-Xms64m") });
+	const std::string classPathOption = "-Djava.class.path=" + classPath;
+	jvmOptions.push_back({ .optionString = const_cast<char*>(classPathOption.c_str()) });
+	jvmOptions.push_back({ .optionString = const_cast<char*>("-Xms64m") });
 
 	// Prevent JVM warning:
 	// - A restricted method in java.lang.System has been called
@@ -86,26 +78,44 @@ void JavaEnvironmentFactory::createInstance(const std::string &classPath, std::s
 	// - Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
 	// - Restricted methods will be blocked in a future release unless native access is enabled
 	// See https://docs.oracle.com/en/java/javase/24/core/restricted-methods.html for further details.
-	options.push_back({ .optionString = const_cast<char*>("--enable-native-access=ALL-UNNAMED") });
+	jvmOptions.push_back({ .optionString = const_cast<char*>("--enable-native-access=ALL-UNNAMED") });
 
-	// options.push_back({ const_cast<char*>("-verbose:jni") });
-
+	/*
 	// Allow attaching a debugger (default Eclipse port):
-	// options.push_back({ .optionString = const_cast<char*>("-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:8000") });
+	// Note when it fails, it will print error messages to stderr.
+	jvmOptions.push_back({ .optionString = const_cast<char*>("-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:8000") });
+	*/
 
-	// use these options to enable profiling in VisualVM
-	//options.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote") });
-	//options.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.port=9010") });
-	//options.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.local.only=false") });
-	//options.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.authenticate=false") });
-	//options.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.ssl=false") });
+	/* Helpful when analyzing JNI problems:
+	jvmOptions.push_back({ .optionString = const_cast<char*>("-Xcheck:jni") });
+	jvmOptions.push_back({ .optionString = const_cast<char*>("-verbose:jni") });
+	*/
 
-	vm_args.version = JNI_VERSION_1_8;
-	vm_args.nOptions = static_cast<jint>(options.size());
-	vm_args.options = options.data();
-	vm_args.ignoreUnrecognized = JNI_FALSE; // invalid options make the JVM init fail
+	/*
+	// This code would prevent JVM calling exit/abort, but it doesn't help when '-agentlib' fails.
+	// https://docs.oracle.com/en/java/javase/11/docs/specs/jni/invocation.html#jni_createjavavm
+	jvmOptions.push_back({ .optionString = const_cast<char*>("exit"), .extraInfo = reinterpret_cast<void*>(jvmExitHook) });
+	jvmOptions.push_back({ .optionString = const_cast<char*>("abort"), .extraInfo = reinterpret_cast<void*>(jvmAbortHook) });
+	*/
 
-	jint rc = createInstanceFunction(&jvm, reinterpret_cast<void**>(&env), &vm_args);
+	/*
+	// Use these options to enable profiling in VisualVM
+	jvmOptions.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote") });
+	jvmOptions.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.port=9010") });
+	jvmOptions.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.local.only=false") });
+	jvmOptions.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.authenticate=false") });
+	jvmOptions.push_back({ const_cast<char*>("-Dcom.sun.management.jmxremote.ssl=false") });
+	*/
+	JavaVMInitArgs jvmInitArgs
+	{
+		.version = JNI_VERSION_1_8,
+		.nOptions = static_cast<jint>(jvmOptions.size()),
+		.options = jvmOptions.data(),
+		.ignoreUnrecognized = JNI_FALSE // invalid options make the JVM init fail
+	};
+	JavaVM* jvm = nullptr; // Pointer to the JVM (Java Virtual Machine)
+	JNIEnv* env = nullptr; // Pointer to native interface
+	jint rc = createInstanceFunction(&jvm, reinterpret_cast<void**>(&env), &jvmInitArgs);
 
 	if (rc != JNI_OK)
 	{

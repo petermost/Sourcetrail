@@ -94,7 +94,7 @@ public:
 		const std::string& categoryName) override;
 	void removeBookmark(const BookmarkId bookmarkId) override;
 	void removeBookmarkCategory(const Id id) override;
-	// END TODO
+	// END-TODO
 
 	std::vector<NodeBookmark> getAllNodeBookmarks() const override;
 	std::vector<EdgeBookmark> getAllEdgeBookmarks() const override;
