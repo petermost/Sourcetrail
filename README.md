@@ -69,9 +69,9 @@ By sponsoring me with **$10 per month**, you will gain access to the following *
 
 |Name       |System/Vcpkg|
 |-----------|------------|
-|Eclipse JDT|3.42        |
-|Maven      |3.9.9       |
-|Gradle     |9.3.1       |
+|Eclipse JDT|3.48        |
+|Maven      |3.11.0      |
+|Gradle     |9.9.3       |
 
 
 **Tests**

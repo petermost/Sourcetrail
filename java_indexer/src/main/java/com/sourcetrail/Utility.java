@@ -35,4 +35,47 @@ public final class Utility
 	{
 		return java.io.File.pathSeparator;
 	}
+	
+	public static String[] getSupportedVersions()
+	{
+		// Copy this array (when it's correct) over to ToolChain.cpp - EclipseCompiler::getAvailableJavaStandards:
+		// Note: Keep this function just in case it will be called/used from C++. 
+		
+		return new String[] {
+			/* Not yet supported:
+			"28",
+			*/
+
+			"27",
+			"26",
+			"25",
+			"24",
+			"23",
+			"22",
+			"21",
+			"20",
+			"19",
+			"18",
+			"17",
+			"16",
+			"15",
+			"14",
+			"13",
+			"12",
+			"11",
+			"10",
+			"9",
+			"1.8"
+
+			/* Unsupported:
+			"1.7",
+			"1.6",
+			"1.5",
+			"1.4",
+			"1.3",
+			"1.2",
+			"1.1"
+			*/
+		};
+	}
 }
