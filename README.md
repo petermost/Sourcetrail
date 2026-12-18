@@ -54,9 +54,9 @@ By sponsoring me with **$10 per month**, you will gain access to the following *
 
 |Name   |System|Vcpkg |
 |-------|------|------|
-|Qt6    |6.10.2|6.11.3|
+|Qt6    |6.10.2|6.12.1|
 |Boost  |1.90.0|1.92.0|
-|SQLite3|3.46.1|3.54.1|
+|SQLite3|3.46.1|3.55.0|
 |TinyXML|2.6.2 |2.6.2 |
 
 **C++**
