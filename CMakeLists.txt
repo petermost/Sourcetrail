@@ -26,7 +26,11 @@ set(QT_CREATOR_SKIP_PACKAGE_MANAGER_SETUP ON)
 # Project
 ###############################################################################
 
-project(Sourcetrail VERSION 2026.12.10 HOMEPAGE_URL "http://sourcetrail.de")
+project(Sourcetrail 
+	VERSION 2026.12.10 
+	HOMEPAGE_URL "http://sourcetrail.de"
+	LANGUAGES CXX
+)
 
 # Prohibit in-source-builds:
 
@@ -77,14 +81,6 @@ if (isVcpkgBuild)
 else()
 	add_compile_definitions(IS_VCPKG_BUILD=0)
 endif()
-
-set(CMAKE_C_STANDARD 17)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
-
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Find includes in corresponding build directories:
 set(CMAKE_INCLUDE_CURRENT_DIR ON)

@@ -305,7 +305,30 @@ function(setMsvcTargetOptions targetName)
 	)
 endfunction()
 
+function(setDefaultCxxStandard targetName)
+	if (ARGC EQUAL 1)
+		set(standard "cxx_std_23")
+	elseif (ARGC EQUAL 2)
+		set(standard "${ARGV1}")
+	else()
+		message(FATAL_ERROR "setDefaultCxxStandard() expects at most 2 arguments, got ${ARGC}!")
+	endif()
+	
+	target_compile_features(${targetName}
+		PRIVATE
+			${standard}
+	)
+	
+	set_target_properties(${targetName}
+		PROPERTIES
+			CXX_STANDARD_REQUIRED ON
+			CXX_EXTENSIONS OFF
+	)
+endfunction()
+
 function(setDefaultTargetOptions targetName)
+	setDefaultCxxStandard(${targetName} ${ARGN})
+	
 	if (isGccCompiler)
 		setGccTargetOptions(${targetName})
 	elseif (isClangCompiler)

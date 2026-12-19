@@ -5,6 +5,7 @@ add_library(External_lib_cppsqlite3
 	sqlite/CppSQLite3.cpp
 	sqlite/CppSQLite3.h
 )
+setDefaultTargetOptions(External_lib_cppsqlite3)
 
 target_include_directories(External_lib_cppsqlite3 SYSTEM
 	PUBLIC
