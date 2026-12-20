@@ -1,5 +1,8 @@
 ### Changelog
 
+#### 2026.12
+- Support/Upgrade LLVM/Clang to 22.1.2
+
 #### 2026.10
 - Indexing: Improve performance of `Updated files` check
 - Framework: Fix crash in `MessageQueue::unregisterListener` ([#72](https://github.com/petermost/Sourcetrail/issues/72))

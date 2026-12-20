@@ -27,7 +27,7 @@ set(QT_CREATOR_SKIP_PACKAGE_MANAGER_SETUP ON)
 ###############################################################################
 
 project(Sourcetrail 
-	VERSION 2026.12.10 
+	VERSION 2026.12
 	HOMEPAGE_URL "http://sourcetrail.de"
 	LANGUAGES CXX
 )
