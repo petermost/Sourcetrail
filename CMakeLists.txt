@@ -27,9 +27,9 @@ set(QT_CREATOR_SKIP_PACKAGE_MANAGER_SETUP ON)
 ###############################################################################
 
 project(Sourcetrail 
-	VERSION 2026.12
+	VERSION 2026.12.21
 	HOMEPAGE_URL "http://sourcetrail.de"
-	LANGUAGES CXX
+	LANGUAGES CXX C # 'C' is needed for Clang
 )
 
 # Prohibit in-source-builds:
@@ -86,10 +86,6 @@ endif()
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 # Let cmake handle the interprocedural optimization/LTO:
-# Note: With Clang-22 on (K)Ubuntu 26.04 this will lead to
-# "undefined reference to `clang::NestedNameSpecifier::getAsRecordDecl() const"
-# but hopefully this will work for Clang based distributions out of the box.
-
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
 
 # Use recommended optimization switches:
